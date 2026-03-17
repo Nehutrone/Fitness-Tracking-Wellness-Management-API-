@@ -1,0 +1,73 @@
+permission class = in drf permission class decides 
+who views your profile and which user delete and update your profile
+we make diffrent rules for diffrent apis
+IsOwnerOrReadOnly Explanation
+class IsOwnerOrReadOnly(permissions.BasePermission):
+read by everyone  and write by only owner
+if request.method in permissions.SAFE_METHODS:
+    return True
+in this safe methods allow by defult- GET,HEAD,OPTION
+means that you can read the dat aby the help of get.
+return obj.owner == request.user
+but the condition is that  updation and deletion only by owner
+means that if user create object and user  is owner then update/delete allowed
+if not the permission is denied
+ex==== agar daily activity ka data mene creaste kara hai to me hi usko edit delete kar sakti or koini
+IsAdminOrReadOnly Explanation
+read by everyone but wriye only by admin
+class IsAdminOrReadOnly(permissions.BasePermission):
+safe methods-public means that everyone can read(get allowed for all)
+
+
+but condition is that write operation perform by admin
+Post
+Put
+Delete    its done my admin user-is staff=True
+ex---- dietplan ki list sare users dekh sakte lekin new diet plan sirf admin add karega 
+API	Best Permission
+Daily Activity	IsOwnerOrReadOnly
+Workout	IsOwnerOrReadOnly
+Sleep	IsOwnerOrReadOnly
+Body State	IsOwnerOrReadOnly
+Meal Tracking	IsOwnerOrReadOnly
+BMI Record	IsOwnerOrReadOnly
+Diet Plan	IsAdminOrReadOnly
+Premium Membership	Owner OR Admin (depends on your need)
+Profile	IsOwnerOrReadOnly
+
+
+api.py
+from django.contrib.auth import authenticate 
+authenticate() function verify username and password
+from rest_framework import generics, permissions, viewsets,status
+genrics ---- shortcuts for api
+permission---- used for permission
+viewsets---used for crud view set 
+status----HTTP staus code (200,400,404)
+
+
+from rest_framework.response import Response
+for return api response 
+
+from rest_framework.views import APIView
+base class for make custom API
+
+
+from rest_framework_simplejwt.tokens import RefreshToken
+for genrate jwt token and for logout(blacklist)
+
+from rest_framework import filters
+from django_filters.rest_framework import DjangoFilterBackend
+for filter,search,ordering functionality add
+
+from .serializers import (...)
+for covert models into json  working by serializers
+
+from .permissions import IsAdminOrReadOnly,IsOwnerOrReadOnly
+edit by only owner
+update by only admin 
+
+
+
+
+

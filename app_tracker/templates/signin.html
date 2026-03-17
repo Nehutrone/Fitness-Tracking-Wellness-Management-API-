@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>signin</h2>
+    <form method="POST" action="">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Enter username" required><br>
+        <input type="password" name="password" placeholder="Enter password" required><br>
+        <button type="submit">Sign_in</button>
+    </form>
+    {% if error %}
+    <p style="color:red;">{{ error }}</p>
+    {% endif %}
+     <p>Don't have an account? <a href="{% url 'sign_up-as' %}">Sign Up</a></p>
+</body>
+</html>
+</html>

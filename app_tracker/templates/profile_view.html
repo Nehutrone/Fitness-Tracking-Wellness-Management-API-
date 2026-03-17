@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>profile</title>
+</head>
+<body>
+     <div class="profile-container">
+        <h2>My Profile</h2>
+        
+    {% if profile.profile_pic %}
+        <img src="{{ profile.profile_pic.url }}" alt="Profile Picture" width="120" height="120">
+    {% else %}
+        <p>No Profile Picture</p>
+    {% endif %}
+
+    <p><strong>Name:</strong> {{ profile.full_name }}</p>
+    <p><strong>Age:</strong> {{ profile.age }}</p>
+    <p><strong>Gender:</strong> {{ profile.gender }}</p>
+    <p><strong>Height:</strong> {{ profile.height }} cm</p>
+    <p><strong>Weight:</strong> {{ profile.weight }} kg</p>
+    <p><strong>Activity Level:</strong> {{ profile.activity_level }}</p>
+    <p><strong>Goal:</strong> {{ profile.goal }}</p>
+    <p><strong>Target Weight:</strong> {{ profile.target_weight }} kg</p>
+    <p><strong>Daily Calorie Goal:</strong> {{ profile.daily_calorie_goal }}</p>
+
+    <p><a href="{% url 'profile_edit-as' %}">Edit Profile</a></p>
+    <a href="{% url 'profile_delete-as' %}">Delete Profile</a>
+
+     </div>
+</body>
+</html>
